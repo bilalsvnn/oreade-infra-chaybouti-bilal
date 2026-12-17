@@ -1,0 +1,21 @@
+2026-12-17 12:16:24 | Resolved in 5m 56s: VIP indisponible | Problem has been resolved at 12:16:23 on 2026.12.17
+Problem name: VIP indisponible
+Problem duration: 5m 56s
+Host: Zabbix server
+Severity: High
+Original problem ID: 102
+
+2026-12-17 12:17:25 | Problem: VIP indisponible | Problem started at 12:17:25 on 2026.12.17
+Problem name: VIP indisponible
+Host: Zabbix server
+Severity: High
+Operational data: 0
+Original problem ID: 106
+
+2026-12-17 12:30:24 | Resolved in 12m 58s: VIP indisponible | Problem has been resolved at 12:30:23 on 2026.12.17
+Problem name: VIP indisponible
+Problem duration: 12m 58s
+Host: Zabbix server
+Severity: High
+Original problem ID: 106
+
