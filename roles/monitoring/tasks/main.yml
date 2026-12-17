@@ -32,7 +32,7 @@
 - name: Autoriser zabbix a lire l'etat du cluster (lecture seule)
   ansible.builtin.copy:
     dest: /etc/sudoers.d/zabbix-cluster
-    content: "zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_mon -1\n"
+    content: "zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_mon -1 --output-as=xml\n"
     owner: root
     group: root
     mode: "0440"
