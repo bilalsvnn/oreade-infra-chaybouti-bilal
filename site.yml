@@ -8,3 +8,9 @@
     - name: Appliquer le role web
       ansible.builtin.include_role:
         name: web
+
+- name: Supervision Zabbix des noeuds du cluster
+  hosts: cluster
+  gather_facts: false
+  roles:
+    - monitoring
