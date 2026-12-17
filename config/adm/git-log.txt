@@ -1,0 +1,7 @@
+$ git log --oneline
+0a70e20 Lot 4 : controle bascule de la VIP et runbook
+a11679f Sonde cluster.nodes.online : compter les noeuds membres (standby inclus) - faux positif split-brain
+d9df1c8 Lot 3 : supervision du service reparti (alertes, reponses, captures)
+dc43533 Role monitoring : agent Zabbix 2 et sondes du cluster sur n1/n2
+78affac OreadeTrack 1.1 - rolling update
+8a136ae Role web Oreade - etat de reference v1.0
