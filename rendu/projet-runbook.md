@@ -2,7 +2,7 @@
 
 Bilal Chaybouti - BTC2
 
-Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/log/zabbix/alerts.log` sur adm (192.168.56.10). Les commandes `pcs` se lancent sur n1 (192.168.56.11) ou n2 (192.168.56.12).
+Pour l'astreinte : une fiche par alerte Zabbix (la dernière anticipe une alerte à créer). Les alertes arrivent dans `/var/log/zabbix/alerts.log` sur adm (192.168.56.10). Les commandes `pcs` se lancent sur n1 (192.168.56.11) ou n2 (192.168.56.12).
 
 ---
 
@@ -69,7 +69,7 @@ Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/
 
 ---
 
-## Alerte : Page d'accueil en erreur — sévérité High (ajoutée après ORE-2041)
+## Alerte : Page d'accueil en erreur — sévérité High (fiche ajoutée après ORE-2041 ; le déclencheur Zabbix sur `/` est à créer, voir action corrective)
 
 **Ce que ça veut dire** : la VIP répond, `/health` est vert, mais la vraie page `/` ne renvoie pas 200.
 **Impact client probable** : service coupé (le client ne voit pas le site), alors que la supervision santé reste verte.
