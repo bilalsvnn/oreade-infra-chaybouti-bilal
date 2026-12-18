@@ -1,4 +1,8 @@
 $ git log --oneline
+d07be09 Incident ORE-2043 : fiche, captures, runbook
+3cb32f1 Incident ORE-2042 : fiche, captures, runbook
+240ce11 Incident ORE-2041 : fiche et runbook
+e47a75b Rendu projet J4-J5 : chaybouti-bilal
 0a70e20 Lot 4 : controle bascule de la VIP et runbook
 a11679f Sonde cluster.nodes.online : compter les noeuds membres (standby inclus) - faux positif split-brain
 d9df1c8 Lot 3 : supervision du service reparti (alertes, reponses, captures)

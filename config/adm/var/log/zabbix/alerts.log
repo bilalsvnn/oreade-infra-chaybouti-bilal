@@ -75,3 +75,115 @@ Host: n2
 Severity: Average
 Original problem ID: 115
 
+2026-12-18 10:10:50 | Problem: Cluster degrade sur n1 | Problem started at 10:10:49 on 2026.12.18
+Problem name: Cluster degrade sur n1
+Host: n1
+Severity: Average
+Operational data: 0
+Original problem ID: 129
+
+2026-12-18 10:10:52 | Problem: Cluster degrade sur n2 | Problem started at 10:10:51 on 2026.12.18
+Problem name: Cluster degrade sur n2
+Host: n2
+Severity: Average
+Operational data: 0
+Original problem ID: 131
+
+2026-12-18 10:11:09 | Problem: Bascule de la VIP (porteur n1) | Problem started at 10:11:08 on 2026.12.18
+Problem name: Bascule de la VIP (porteur n1)
+Host: Zabbix server
+Severity: Warning
+Operational data: n1
+Original problem ID: 140
+
+2026-12-18 10:11:20 | Resolved in 30s: Cluster degrade sur n1 | Problem has been resolved at 10:11:19 on 2026.12.18
+Problem name: Cluster degrade sur n1
+Problem duration: 30s
+Host: n1
+Severity: Average
+Original problem ID: 129
+
+2026-12-18 10:11:22 | Resolved in 30s: Cluster degrade sur n2 | Problem has been resolved at 10:11:21 on 2026.12.18
+Problem name: Cluster degrade sur n2
+Problem duration: 30s
+Host: n2
+Severity: Average
+Original problem ID: 131
+
+2026-12-18 10:11:24 | Resolved in 16s: Bascule de la VIP (porteur n1) | Problem has been resolved at 10:11:24 on 2026.12.18
+Problem name: Bascule de la VIP (porteur n1)
+Problem duration: 16s
+Host: Zabbix server
+Severity: Warning
+Original problem ID: 140
+
+2026-12-18 10:37:50 | Problem: Cluster degrade sur n1 | Problem started at 10:37:49 on 2026.12.18
+Problem name: Cluster degrade sur n1
+Host: n1
+Severity: Average
+Operational data: 1
+Original problem ID: 178
+
+2026-12-18 10:37:52 | Problem: Cluster degrade sur n2 | Problem started at 10:37:51 on 2026.12.18
+Problem name: Cluster degrade sur n2
+Host: n2
+Severity: Average
+Operational data: 1
+Original problem ID: 179
+
+2026-12-18 10:37:52 | Problem: Split-brain suspecte | Problem started at 10:37:51 on 2026.12.18
+Problem name: Split-brain suspecte
+Host: n1
+Severity: Disaster
+Operational data: 1, 0, 1, 1
+Original problem ID: 180
+
+2026-12-18 10:37:54 | Problem: Bascule de la VIP (porteur n2) | Problem started at 10:37:54 on 2026.12.18
+Problem name: Bascule de la VIP (porteur n2)
+Host: Zabbix server
+Severity: Warning
+Operational data: n2
+Original problem ID: 181
+
+2026-12-18 10:38:25 | Resolved in 30s: Bascule de la VIP (porteur n2) | Problem has been resolved at 10:38:24 on 2026.12.18
+Problem name: Bascule de la VIP (porteur n2)
+Problem duration: 30s
+Host: Zabbix server
+Severity: Warning
+Original problem ID: 181
+
+2026-12-18 10:47:19 | Resolved in 9m 30s: Cluster degrade sur n1 | Problem has been resolved at 10:47:19 on 2026.12.18
+Problem name: Cluster degrade sur n1
+Problem duration: 9m 30s
+Host: n1
+Severity: Average
+Original problem ID: 178
+
+2026-12-18 10:47:20 | Resolved in 9m 29s: Split-brain suspecte | Problem has been resolved at 10:47:20 on 2026.12.18
+Problem name: Split-brain suspecte
+Problem duration: 9m 29s
+Host: n1
+Severity: Disaster
+Original problem ID: 180
+
+2026-12-18 10:47:21 | Resolved in 9m 30s: Cluster degrade sur n2 | Problem has been resolved at 10:47:21 on 2026.12.18
+Problem name: Cluster degrade sur n2
+Problem duration: 9m 30s
+Host: n2
+Severity: Average
+Original problem ID: 179
+
+2026-12-18 10:58:54 | Problem: VIP indisponible | Problem started at 10:58:53 on 2026.12.18
+Problem name: VIP indisponible
+Host: Zabbix server
+Severity: High
+Operational data: 0
+Original problem ID: 190
+
+2026-12-18 11:06:23 | Resolved in 7m 30s: VIP indisponible | Problem has been resolved at 11:06:23 on 2026.12.18
+Problem name: VIP indisponible
+Problem duration: 7m 30s
+Host: Zabbix server
+Severity: High
+Original problem ID: 190
+
