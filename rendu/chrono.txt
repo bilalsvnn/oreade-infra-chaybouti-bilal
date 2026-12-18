@@ -15,3 +15,11 @@
 10:46:47 test : nft sur n2 -> table oreade_filtre, udp dport 5405 drop (entree et sortie) -> cause trouvee
 10:47:02 correction : nft delete table inet oreade_filtre sur n2
 10:50:11 verification : n1 n2 Online, VIP sur n2 uniquement, /health ok
+10:59:03 ticket ORE-2043 recu
+11:02:49 constat : 10 essais -> 5x200 / 5x000, alternance stricte
+11:03:30 perimetre : succes toujours servis par n2, cluster sain (n1 n2 Online, groupe sur n2)
+11:03:55 bissection : 4 essais -> 2 lignes dans access.log n2 (11:02:55), echecs bloques avant nginx
+11:04:12 hypothese : pare-feu nft sur n2 qui bloque une connexion sur deux vers le port 80
+11:05:57 test : nft sur n2 -> table web_qos, tcp dport 80 numgen inc mod 2 reject -> hypothese confirmee
+11:06:33 correction : nft delete table inet web_qos sur n2
+11:06:54 verification : 10/10 en 200, incident clos

@@ -14,6 +14,7 @@ Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/
 1. Depuis adm : `curl -s --max-time 3 http://192.168.56.100/health` -> attendu `ok`, puis `curl -si http://192.168.56.100/ | head -1` -> attendu `200` (ajout après ORE-2041 : `/health` ne lit aucun fichier).
 2. Sur n1 : `sudo pcs status` -> 2 nœuds Online, `oreade_web` Started, pas de « Failed Resource Actions ».
 3. Sur le nœud qui porte le groupe : `ip -br addr | grep 192.168.56.100` (VIP présente) et `systemctl is-active nginx` -> `active`.
+4. Si l'alerte clignote (PROBLEM / RESOLVED en boucle, ajout après ORE-2043) : mesurer sur 10 essais depuis adm, `for i in $(seq 1 10); do curl -s -o /dev/null -w "%{http_code} " --max-time 2 http://192.168.56.100/; done`. Comparer avec le nombre de lignes dans `/var/log/nginx/access.log` du nœud actif : s'il en manque, la connexion est bloquée avant nginx -> `sudo nft list ruleset`.
 
 **Actions autorisées** sans escalade : `sudo pcs resource enable oreade_web` si le groupe est désactivé ; `sudo pcs resource cleanup oreade_web` après un échec, pour relancer par le cluster.
 **À ne surtout pas faire** : lancer nginx à la main (`systemctl start/restart nginx`) : c'est Pacemaker qui le gère. Pas de redémarrage de VM, pas de restauration de snapshot avant d'avoir la cause.
