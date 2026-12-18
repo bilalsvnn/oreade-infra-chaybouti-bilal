@@ -5,3 +5,13 @@
 10:24:08 test : index.html en ---------- (aucun droit) -> hypothese confirmee
 10:26:19 correction : ansible-playbook --limit n1 (mode 0000 -> 0644)
 10:26:22 verification : / = 200, incident clos
+10:38:02 ticket ORE-2042 recu
+10:39:01 constat Zabbix : Cluster degrade sur n1 (10:37:49) et n2 (10:37:51), porteur passe a n2
+10:40:27 test : ping n1 et n2 depuis adm OK -> aucun noeud mort, hypothese refutee
+10:42:51 constat : VIP 192.168.56.100 presente sur n1 ET n2, chacun voit l'autre OFFLINE -> split-brain avere
+10:44:23 detection : Split-brain (Disaster) 10:37:51, Bascule 10:37:54 ; widget du dashboard filtrait Disaster/Warning
+10:44:23 test : ping n1 -> n2 OK, mais cluster OFFLINE
+10:45:30 tcpdump n1 udp/5405 : paquets de .11 uniquement, rien de .12 -> blocage cote n2 sur 5405
+10:46:47 test : nft sur n2 -> table oreade_filtre, udp dport 5405 drop (entree et sortie) -> cause trouvee
+10:47:02 correction : nft delete table inet oreade_filtre sur n2
+10:50:11 verification : n1 n2 Online, VIP sur n2 uniquement, /health ok

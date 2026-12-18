@@ -44,6 +44,8 @@ Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/
 1. Sur n1 et sur n2 : `ip -br addr | grep 192.168.56.100` -> combien de nœuds ont la VIP ?
 2. Sur n1 et sur n2 : `sudo pcs status` -> chacun voit-il l'autre Online ?
 3. De n1 : `ping -c2 192.168.56.12` (et inversement) -> le lien entre les nœuds passe-t-il ?
+4. Si le ping passe mais que le cluster voit l'autre OFFLINE (ajout après ORE-2042) : `sudo timeout 10 tcpdump -ni enp0s8 udp port 5405` sur chaque nœud -> le trafic Corosync passe-t-il dans les deux sens ?
+5. Sur le nœud muet : `sudo nft list ruleset` -> une règle de pare-feu bloque-t-elle le port 5405 ?
 
 **Actions autorisées** sans escalade : aucune action de réparation. Seulement observer et noter l'heure, les sorties de `pcs status` et qui porte la VIP.
 **À ne surtout pas faire** : redémarrer un nœud ou lancer `pcs cluster stop --all` au hasard ; supprimer la VIP à la main. Rappel : le lab n'a pas de fencing (`stonith-enabled=false`, `no-quorum-policy=ignore`), rien ne protège d'une mauvaise manipulation.
