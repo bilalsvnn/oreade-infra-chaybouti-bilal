@@ -1,0 +1,7 @@
+10:19:09 etat initial verifie
+10:20:41 ticket ORE-2041 recu
+10:21:48 constat : / = 403, /health = 200 (supervision verte)
+10:22:30 perimetre : servi par n1 (X-Served-By)
+10:24:08 test : index.html en ---------- (aucun droit) -> hypothese confirmee
+10:26:19 correction : ansible-playbook --limit n1 (mode 0000 -> 0644)
+10:26:22 verification : / = 200, incident clos

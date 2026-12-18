@@ -11,7 +11,7 @@ Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/
 **Ce que ça veut dire** : le site ne répond plus à son adresse publique (192.168.56.100).
 **Impact client probable** : service coupé.
 **Premières vérifications** (dans l'ordre) :
-1. Depuis adm : `curl -s --max-time 3 http://192.168.56.100/health` -> attendu `ok`.
+1. Depuis adm : `curl -s --max-time 3 http://192.168.56.100/health` -> attendu `ok`, puis `curl -si http://192.168.56.100/ | head -1` -> attendu `200` (ajout après ORE-2041 : `/health` ne lit aucun fichier).
 2. Sur n1 : `sudo pcs status` -> 2 nœuds Online, `oreade_web` Started, pas de « Failed Resource Actions ».
 3. Sur le nœud qui porte le groupe : `ip -br addr | grep 192.168.56.100` (VIP présente) et `systemctl is-active nginx` -> `active`.
 
@@ -63,3 +63,18 @@ Pour l'astreinte : une fiche par alerte Zabbix. Les alertes arrivent dans `/var/
 **Actions autorisées** sans escalade : `sudo pcs resource cleanup oreade_web` une fois la cause comprise, pour effacer l'échec et rendre l'ancien nœud à nouveau éligible.
 **À ne surtout pas faire** : forcer le retour de la VIP sur l'ancien nœud (`pcs resource move`) : ça crée une 2e coupure et laisse une contrainte. Grâce à la stickiness, la VIP reste où elle est, c'est voulu.
 **Escalade** : pas d'urgence la nuit ; à traiter le matin. Escalade si l'ancien nœud ne redevient pas sain dans la journée.
+
+---
+
+## Alerte : Page d'accueil en erreur — sévérité High (ajoutée après ORE-2041)
+
+**Ce que ça veut dire** : la VIP répond, `/health` est vert, mais la vraie page `/` ne renvoie pas 200.
+**Impact client probable** : service coupé (le client ne voit pas le site), alors que la supervision santé reste verte.
+**Premières vérifications** (dans l'ordre) :
+1. Depuis adm : `curl -si http://192.168.56.100/ | head -1` et `curl -sI http://192.168.56.100/ | grep -i served` -> code et nœud qui sert.
+2. Sur ce nœud : `sudo tail -5 /var/log/nginx/error.log` -> la raison du refus.
+3. Sur ce nœud : `ls -l /var/www/oreade/` -> droits et présence de `index.html`.
+
+**Actions autorisées** sans escalade : `ansible-playbook site.yml --check --diff --limit <nœud>`, puis sans `--check` : le rôle `web` remet le fichier dans l'état prévu.
+**À ne surtout pas faire** : corriger le fichier à la main sans passer par Ansible (la différence ne serait pas tracée) ; relancer nginx « pour voir » (ça ne change pas les droits).
+**Escalade** : responsable d'exploitation si Ansible ne voit aucune différence et que la page reste en erreur après 15 min.
